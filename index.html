@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="description" content="A calm, focused JLPT study hub for N5 through N2. Review Japanese grammar, kanji, vocabulary, and kana, then check your progress with quizzes.">
+  <title>JLPT Study Studio — N5 to N2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="JLPT Study Studio home">
+        <span class="brand-mark" aria-hidden="true">日</span>
+        <span class="brand-name">study<span>studio</span></span>
+      </a>
+      <div class="topbar-right">
+        <div class="offline-pill"><span class="online-dot"></span> Your progress is saved</div>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Toggle appearance"><span id="themeIcon" aria-hidden="true">☾</span></button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL JAPANESE STUDY SPACE</div>
+          <h1>Small steps.<br><span>大きな進歩。</span></h1>
+          <p class="hero-sub">Build a little Japanese into every day. Pick up where you left off and keep your momentum going.</p>
+          <div class="hero-actions">
+            <button id="continueBtn" class="primary-btn" type="button"><span>Continue studying</span><span aria-hidden="true">↗</span></button>
+            <span class="hero-hint">A good session starts with one topic.</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun-disc"></div><div class="enso"></div>
+          <div class="hero-kanji">学</div>
+          <div class="art-caption"><span>MANABU</span><span>まなぶ · TO LEARN</span></div>
+          <span class="spark spark-a">✳</span><span class="spark spark-b">✳</span>
+        </div>
+      </section>
+
+      <section class="progress-section" aria-labelledby="progressTitle">
+        <div class="section-heading">
+          <div><div class="eyebrow compact">YOUR JOURNEY</div><h2 id="progressTitle">Progress at a glance</h2></div>
+          <div class="overall-progress"><span class="overall-ring" id="overallRing"><span id="overallPct">0%</span></span><span><strong id="topicsDone">0 of 0</strong><small>topics explored</small></span></div>
+        </div>
+        <div class="stats">
+          <button class="stat stat-n5" data-level="n5" type="button"><span class="stat-top"><span class="level-tag">N5</span><span class="stat-arrow">↗</span></span><span class="stat-num" id="sN5">0%</span><span class="stat-lbl">Beginner</span><span class="stat-bar"><span class="stat-fill" id="bN5"></span></span></button>
+          <button class="stat stat-n4" data-level="n4" type="button"><span class="stat-top"><span class="level-tag">N4</span><span class="stat-arrow">↗</span></span><span class="stat-num" id="sN4">0%</span><span class="stat-lbl">Elementary</span><span class="stat-bar"><span class="stat-fill" id="bN4"></span></span></button>
+          <button class="stat stat-n3" data-level="n3" type="button"><span class="stat-top"><span class="level-tag">N3</span><span class="stat-arrow">↗</span></span><span class="stat-num" id="sN3">0%</span><span class="stat-lbl">Intermediate</span><span class="stat-bar"><span class="stat-fill" id="bN3"></span></span></button>
+          <button class="stat stat-n2" data-level="n2" type="button"><span class="stat-top"><span class="level-tag">N2</span><span class="stat-arrow">↗</span></span><span class="stat-num" id="sN2">0%</span><span class="stat-lbl">Advanced</span><span class="stat-bar"><span class="stat-fill" id="bN2"></span></span></button>
+        </div>
+      </section>
+
+      <section class="study-section" aria-labelledby="studyTitle">
+        <div class="study-heading">
+          <div><div class="eyebrow compact">THE LEARNING ROOM</div><h2 id="studyTitle">What would you like to practice?</h2></div>
+          <div class="session-note"><span class="session-icon">✦</span> <span id="sessionMessage">Choose a level to get started</span></div>
+        </div>
+
+        <div class="toolbar">
+          <div class="tabs" role="tablist" aria-label="JLPT level">
+            <button class="tab on" data-l="n5" role="tab" aria-selected="true" onclick="swL('n5')">N5 <span>Beginner</span></button>
+            <button class="tab" data-l="n4" role="tab" aria-selected="false" onclick="swL('n4')">N4 <span>Elementary</span></button>
+            <button class="tab" data-l="n3" role="tab" aria-selected="false" onclick="swL('n3')">N3 <span>Intermediate</span></button>
+            <button class="tab" data-l="n2" role="tab" aria-selected="false" onclick="swL('n2')">N2 <span>Advanced</span></button>
+          </div>
+          <div class="mode-switch" role="tablist" aria-label="Study mode">
+            <button class="mode on" data-m="study" role="tab" aria-selected="true" onclick="swM('study')"><span>▤</span> Study</button>
+            <button class="mode" data-m="quiz" role="tab" aria-selected="false" onclick="swM('quiz')"><span>✳</span> Quick quiz</button>
+          </div>
+        </div>
+
+        <label class="search-wrap" for="search"><span class="search-icon" aria-hidden="true">⌕</span><input type="search" class="search" id="search" placeholder="Find grammar, vocabulary, kanji..." autocomplete="off"><kbd>/</kbd><button id="clearSearch" class="clear-search" type="button" aria-label="Clear search" hidden>×</button></label>
+        <div id="studyA" class="topic-list"></div>
+        <details id="custom" class="hid">
+          <summary>Customize quiz · Google Gemini</summary>
+          <form id="generator" autocomplete="off">
+            <label>Gemini API key<input id="apiKey" type="password" autocomplete="off" placeholder="Or set GEMINI_API_KEY"></label>
+            <label>Topic<select id="topic"><option>Mixed</option><option>Grammar</option><option>Vocabulary</option><option>Kanji</option><option>Particles</option><option>Reading</option></select></label>
+            <label>Questions<select id="count"><option>5</option><option>10</option></select></label>
+            <button class="primary-btn" id="generate">Generate new quiz</button>
+            <button type="button" id="original">Use built-in quiz</button>
+          </form>
+          <p>Uses the selected JLPT level. The key stays in this field until cleared or reloaded and is sent through the local server to Google. API charges may apply.</p>
+          <p id="notice" role="status"></p>
+        </details>
+        <div id="quizA" class="hid"></div>
+        <div id="emptyState" class="empty-state hid"><span>見つかりません</span><strong>No topics found</strong><p>Try a different word or clear your search.</p><button type="button" class="text-btn" id="resetSearch">Clear search ↗</button></div>
+      </section>
+    </main>
+
+    <footer class="footer"><span class="footer-mark">日</span><span>Made for curious minds and consistent practice.</span><span class="footer-right">JLPT N5 — N2 <span>·</span> Works offline</span></footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
