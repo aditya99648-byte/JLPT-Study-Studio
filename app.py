@@ -4,6 +4,7 @@ import os
 import secrets
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
@@ -11,6 +12,12 @@ ROOT = Path(__file__).resolve().parent
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
 URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
 FILES = {"index.html": "text/html", "styles.css": "text/css", "script.js": "text/javascript"}
+PORT = int(os.getenv("PORT", "8000"))
+PUBLIC_URL = os.getenv("RENDER_EXTERNAL_URL", "").rstrip("/")
+ALLOWED_ORIGINS = {PUBLIC_URL} if PUBLIC_URL else {
+    f"http://127.0.0.1:{PORT}", f"http://localhost:{PORT}"
+}
+ALLOWED_HOSTS = {urlsplit(origin).netloc for origin in ALLOWED_ORIGINS}
 FIELDS = {
     "q": {"type": "string"},
     "o": {"type": "array", "items": {"type": "string"}, "minItems": 4, "maxItems": 4},
@@ -25,9 +32,9 @@ def generate(data):
         raise ValueError
     if topic not in ("Mixed", "Grammar", "Vocabulary", "Kanji", "Particles", "Reading"):
         raise ValueError
-    key = data.get("key") or os.getenv("GEMINI_API_KEY")
+    key = data.get("key") or (os.getenv("GEMINI_API_KEY") if not PUBLIC_URL else None)
     if not key:
-        return {"error": "Enter a Gemini API key or set GEMINI_API_KEY."}
+        return {"error": "Enter a Gemini API key in Customize quiz."}
     prompt = (f"Create {count} distinct original JLPT {level.upper()} {topic} questions. "
               "Use Japanese examples with clear English instructions. Include any passage in q. "
               "Give four plausible options o with exactly one correct choice, vary its zero-based "
@@ -76,8 +83,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         host = self.headers.get("Host")
-        if (self.path != "/quiz" or host not in ("127.0.0.1:8000", "localhost:8000")
-                or self.headers.get("Origin") != "http://" + host
+        if (self.path != "/quiz" or host not in ALLOWED_HOSTS
+                or self.headers.get("Origin") not in ALLOWED_ORIGINS
                 or self.headers.get_content_type() != "application/json"):
             return self.send_error(403)
         try:
@@ -95,5 +102,5 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print("Open http://127.0.0.1:8000")
-    ThreadingHTTPServer(("127.0.0.1", 8000), Handler).serve_forever()
+    print(PUBLIC_URL or f"Open http://127.0.0.1:{PORT}")
+    ThreadingHTTPServer(("0.0.0.0" if PUBLIC_URL else "127.0.0.1", PORT), Handler).serve_forever()
